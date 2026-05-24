@@ -1,0 +1,31 @@
+
+package com.hospital.system.common;
+
+import lombok.Data;
+
+@Data
+public class Result&lt;T&gt; {
+    private Integer code;
+    private String message;
+    private T data;
+
+    public static &lt;T&gt; Result&lt;T&gt; success(T data) {
+        Result&lt;T&gt; result = new Result&lt;&gt;();
+        result.setCode(200);
+        result.setMessage("success");
+        result.setData(data);
+        return result;
+    }
+
+    public static &lt;T&gt; Result&lt;T&gt; success() {
+        return success(null);
+    }
+
+    public static &lt;T&gt; Result&lt;T&gt; error(String message) {
+        Result&lt;T&gt; result = new Result&lt;&gt;();
+        result.setCode(500);
+        result.setMessage(message);
+        return result;
+    }
+}
+
