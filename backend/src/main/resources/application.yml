@@ -1,15 +1,15 @@
-
 server:
-  port: 8080
+  port: 8081
 
 spring:
-  application:
-    name: hospital-system
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/hospital_db?useUnicode=true&amp;characterEncoding=utf8&amp;serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/hospital_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
-    password: root
+    password: 123456
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
 
 mybatis-plus:
   configuration:
@@ -18,4 +18,3 @@ mybatis-plus:
   global-config:
     db-config:
       id-type: auto
-

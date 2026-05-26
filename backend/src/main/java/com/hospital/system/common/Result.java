@@ -1,31 +1,47 @@
-
 package com.hospital.system.common;
 
-import lombok.Data;
-
-@Data
-public class Result&lt;T&gt; {
+public class Result<T> {
     private Integer code;
     private String message;
     private T data;
 
-    public static &lt;T&gt; Result&lt;T&gt; success(T data) {
-        Result&lt;T&gt; result = new Result&lt;&gt;();
-        result.setCode(200);
-        result.setMessage("success");
-        result.setData(data);
-        return result;
+    public Result() {}
+
+    public Result(Integer code, String message, T data) {
+        this.code = code;
+        this.message = message;
+        this.data = data;
     }
 
-    public static &lt;T&gt; Result&lt;T&gt; success() {
-        return success(null);
+    public static <T> Result<T> success(T data) {
+        return new Result<>(200, "success", data);
     }
 
-    public static &lt;T&gt; Result&lt;T&gt; error(String message) {
-        Result&lt;T&gt; result = new Result&lt;&gt;();
-        result.setCode(500);
-        result.setMessage(message);
-        return result;
+    public static <T> Result<T> error(String message) {
+        return new Result<>(500, message, null);
+    }
+
+    public Integer getCode() {
+        return code;
+    }
+
+    public void setCode(Integer code) {
+        this.code = code;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public T getData() {
+        return data;
+    }
+
+    public void setData(T data) {
+        this.data = data;
     }
 }
-

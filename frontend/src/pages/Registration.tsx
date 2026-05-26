@@ -50,7 +50,7 @@ const Registration = () => {
 
   const loadDepartments = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/api/departments');
+      const response = await axios.get('http://localhost:8081/api/departments');
       setDepartments(response.data.data);
     } catch (error) {
       console.error('加载科室失败:', error);
@@ -59,7 +59,7 @@ const Registration = () => {
 
   const loadPatients = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/api/patients');
+      const response = await axios.get('http://localhost:8081/api/patients');
       setPatients(response.data.data);
     } catch (error) {
       console.error('加载患者失败:', error);
@@ -70,7 +70,7 @@ const Registration = () => {
     setRegistrationForm({ ...registrationForm, departmentId, doctorId: 0 });
     if (departmentId) {
       try {
-        const response = await axios.get(`http://localhost:8080/api/doctors/department/${departmentId}`);
+        const response = await axios.get(`http://localhost:8081/api/doctors/department/${departmentId}`);
         setDoctors(response.data.data);
       } catch (error) {
         console.error('加载医生失败:', error);
@@ -82,7 +82,7 @@ const Registration = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:8080/api/patients', patientForm);
+      const response = await axios.post('http://localhost:8081/api/patients', patientForm);
       const newPatient = response.data.data;
       setRegistrationForm({ ...registrationForm, patientId: newPatient.id });
       setStep(2);
@@ -109,7 +109,7 @@ const Registration = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post('http://localhost:8080/api/registrations', registrationForm);
+      await axios.post('http://localhost:8081/api/registrations', registrationForm);
       alert('挂号成功！');
       setStep(1);
       setPatientForm({ name: '', idCard: '', phone: '', gender: '', age: 0 });

@@ -293,6 +293,13 @@ app.put('/api/medicalRecords/:id', (req, res) => {
   res.json(success(database.medicalRecords[index]));
 });
 
+app.delete('/api/medicalRecords/:id', (req, res) => {
+  const index = database.medicalRecords.findIndex(r => r.id === parseInt(req.params.id));
+  if (index === -1) return res.json(error('病历不存在'));
+  database.medicalRecords.splice(index, 1);
+  res.json(success(null));
+});
+
 // ============ 账单 API ============
 app.get('/api/bills', (req, res) => {
   const billsWithNames = database.bills.map(b => {
